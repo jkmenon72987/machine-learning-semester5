@@ -1,0 +1,169 @@
+{
+    "task": "Task 1 - controlled benchmark protocol",
+    "document": "lab09/benchmark_protocol.md",
+    "document_sha256": "b30e4898de8272446fcce5b41a80308df5e393b92ea4f103dc93c5fc609e677a",
+    "recorded_at": "2026-12-03 02:17:41",
+    "written_before_measurements": true,
+    "measurement_files_present_at_recording": [],
+    "workload": "single-sample inference, Fashion-MNIST CNN (OversizedCNN), FP32, CPU",
+    "seed": 42,
+    "warmup_iterations": 10,
+    "repetitions": 100,
+    "timer": "time.perf_counter_ns",
+    "default_threads": 4,
+    "metrics": [
+        "p50/p95/p99 latency (ms)",
+        "throughput (images/s)"
+    ],
+    "controlled_conditions": [
+        "close unnecessary applications",
+        "laptop on AC power",
+        "same power plan",
+        "no interaction during runs",
+        "sequential experiments",
+        "pre-flight check logged"
+    ],
+    "chapter_12_4_checklist": {
+        "problem_definition": "Single-sample inference latency percentiles and throughput of the Fashion-MNIST CNN on a laptop CPU (protocol section 1)",
+        "dataset": "Fashion-MNIST test set, fixed seed-42 sample of real images, identical preprocessing (section 4)",
+        "model_selection": "Trained Lab 7 OversizedCNN (FP32) and its validated Lab 8 ONNX export (section 3)",
+        "evaluation_metrics": "p50/p95/p99 latency, throughput, speedup, FLOP/s, bandwidth, energy, CO2 (section 5)",
+        "benchmark_harness": "perf_counter_ns, 10 warm-up, 100 repetitions, raw samples saved, fresh processes for cold start and runtime comparison (section 6)",
+        "system_specification": "Inspected hardware/software recorded in hardware_environment.json (section 2)",
+        "run_rules": "AC power, closed applications, fixed power plan, sequential runs, pre-flight check logged (section 7)",
+        "result_interpretation": "Percentiles and distributions, differences judged against run-to-run variation, estimates labelled (section 9)"
+    },
+    "parameters": {
+        "seed": 42,
+        "model": {
+            "architecture": "OversizedCNN",
+            "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+            "onnx": "lab08/exports/baseline.onnx"
+        },
+        "data": {
+            "root": "data",
+            "normalize_mean": 0.286,
+            "normalize_std": 0.353,
+            "input_shape": [
+                1,
+                28,
+                28
+            ]
+        },
+        "protocol": {
+            "warmup_iterations": 10,
+            "repetitions": 100,
+            "default_threads": 4,
+            "timer": "time.perf_counter_ns",
+            "max_background_cpu_percent": 15
+        },
+        "latency": {
+            "cold_start_processes": 5
+        },
+        "throughput": {
+            "batch_sizes": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32,
+                64,
+                128
+            ],
+            "trials": 3,
+            "plateau_threshold": 0.1
+        },
+        "threads": {
+            "counts": [
+                1,
+                2,
+                4,
+                8
+            ],
+            "batch_sizes": [
+                1,
+                64
+            ]
+        },
+        "roofline": {
+            "matmul_sizes": [
+                128,
+                256,
+                512,
+                1024,
+                2048
+            ],
+            "matmul_threads": [
+                1,
+                4
+            ],
+            "matmul_warmup": 3,
+            "add_sizes": [
+                16384,
+                262144,
+                4194304,
+                33554432,
+                67108864
+            ],
+            "add_warmup": 3,
+            "min_repeats": 10,
+            "min_seconds": 0.5
+        },
+        "peak_performance": {
+            "source_cpu_specs": "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-5-7520u.html",
+            "source_flops_per_cycle": "https://en.wikipedia.org/wiki/Floating_point_operations_per_second",
+            "cores": 4,
+            "base_clock_ghz": 2.8,
+            "max_boost_clock_ghz": 4.3,
+            "fp32_flops_per_cycle_per_core": 32,
+            "default_tdp_w": 15
+        },
+        "energy": {
+            "country_iso_code": "IND",
+            "comparison_country_iso_code": "POL",
+            "measure_power_secs": 1,
+            "cpu_power_tdp_w": 15,
+            "training": {
+                "epochs": 5,
+                "batch_size": 128,
+                "learning_rate": 0.001,
+                "optimizer": "Adam",
+                "train_val_split": [
+                    55000,
+                    5000
+                ]
+            },
+            "inference": {
+                "batch_size": 128
+            }
+        },
+        "comparison": {
+            "runs_per_runtime": 5,
+            "batch_sizes": [
+                1,
+                8,
+                32,
+                128
+            ],
+            "onnx_tolerance": 0.0001
+        }
+    },
+    "preflight_at_recording": {
+        "experiment": "protocol",
+        "timestamp": "2026-12-03 02:17:46",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 6.2,
+        "top_background_processes": [
+            "System Idle Process (658%)",
+            "claude.exe (9%)",
+            "msedgewebview2.exe (7%)",
+            "claude.exe (5%)",
+            "svchost.exe (4%)"
+        ],
+        "available_ram_gb": 3.83,
+        "conditions_ok": true
+    }
+}

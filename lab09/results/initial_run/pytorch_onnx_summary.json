@@ -1,0 +1,178 @@
+{
+    "task": "Task 7 - PyTorch vs ONNX Runtime",
+    "versions": {
+        "torch": "2.3.1+cpu",
+        "onnxruntime": "1.18.0"
+    },
+    "settings": {
+        "threads_both": 4,
+        "ort_execution_mode": "sequential",
+        "ort_inter_op_threads": 1,
+        "ort_provider": "CPUExecutionProvider",
+        "warmup": 10,
+        "repetitions": 100,
+        "runs_per_runtime": 5,
+        "batch_sizes": [
+            1,
+            8,
+            32,
+            128
+        ],
+        "run_order": "interleaved, alternating first runtime, fresh process per run"
+    },
+    "compatibility": {
+        "onnx_file": "lab08/exports/baseline.onnx",
+        "onnx_input_shape": [
+            "batch",
+            1,
+            28,
+            28
+        ],
+        "workload_input_shape": [
+            1,
+            1,
+            28,
+            28
+        ],
+        "shape_compatible": true,
+        "max_abs_difference_64_images": 4.76837158203125e-06,
+        "tolerance": 0.0001,
+        "outputs_match": true,
+        "top1_agreement": 1.0,
+        "note": "Lab 8 export replaces AdaptiveAvgPool2d(4x4) on the 7x7 map with an exact constant-matrix pooling (P @ X @ P^T); weights unchanged, input fixed at 28x28, batch dynamic - identical to this workload."
+    },
+    "decision_rule": "difference exceeds run-to-run variation if per-run p50 ranges do not overlap AND Welch t-test p < 0.05",
+    "batch1_pooled_500_samples": {
+        "pytorch": {
+            "count": 500,
+            "mean_ms": 1.2612242,
+            "std_ms": 0.3201639783930743,
+            "min_ms": 0.8163,
+            "p50_ms": 1.23605,
+            "p95_ms": 1.6938749999999998,
+            "p99_ms": 2.097142,
+            "max_ms": 3.6436
+        },
+        "onnxruntime": {
+            "count": 500,
+            "mean_ms": 0.4285774,
+            "std_ms": 0.3646423672328853,
+            "min_ms": 0.1366,
+            "p50_ms": 0.4157,
+            "p95_ms": 0.7778299999999997,
+            "p99_ms": 1.1406229999999984,
+            "max_ms": 6.968
+        }
+    },
+    "per_batch_size": {
+        "1": {
+            "pytorch_p50_mean_ms": 1.20671,
+            "onnxruntime_p50_mean_ms": 0.381,
+            "pytorch_p50_run_std_ms": 0.2798285823499808,
+            "onnxruntime_p50_run_std_ms": 0.19210083615122553,
+            "pytorch_p50_run_range_ms": [
+                0.9646,
+                1.5683
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                0.14805000000000001,
+                0.6348
+            ],
+            "difference_ms": 0.8257099999999999,
+            "speed_ratio_pytorch_over_ort": 3.1672178477690287,
+            "ranges_overlap": false,
+            "welch_t_statistic": 5.439682505304629,
+            "welch_p_value": 0.0009284208275666339,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 819.2655651809647,
+            "onnxruntime_throughput_mean": 2950.157470137736
+        },
+        "8": {
+            "pytorch_p50_mean_ms": 4.0681199999999995,
+            "onnxruntime_p50_mean_ms": 1.8043,
+            "pytorch_p50_run_std_ms": 0.981812238668881,
+            "onnxruntime_p50_run_std_ms": 0.5685035828822892,
+            "pytorch_p50_run_range_ms": [
+                3.2684499999999996,
+                5.21355
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                1.1526,
+                2.2901
+            ],
+            "difference_ms": 2.2638199999999995,
+            "speed_ratio_pytorch_over_ort": 2.2546804855068445,
+            "ranges_overlap": false,
+            "welch_t_statistic": 4.461819989774778,
+            "welch_p_value": 0.0036357944217454284,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 2033.4682731161824,
+            "onnxruntime_throughput_mean": 5120.965735200278
+        },
+        "32": {
+            "pytorch_p50_mean_ms": 12.585049999999999,
+            "onnxruntime_p50_mean_ms": 6.31132,
+            "pytorch_p50_run_std_ms": 3.056612075075933,
+            "onnxruntime_p50_run_std_ms": 1.9880594088834471,
+            "pytorch_p50_run_range_ms": [
+                10.3078,
+                15.9557
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                4.127549999999999,
+                7.773
+            ],
+            "difference_ms": 6.273729999999999,
+            "speed_ratio_pytorch_over_ort": 1.9940440351622162,
+            "ranges_overlap": false,
+            "welch_t_statistic": 3.8473566595318567,
+            "welch_p_value": 0.006543657724101239,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 2704.824044181672,
+            "onnxruntime_throughput_mean": 5952.9366149499865
+        },
+        "128": {
+            "pytorch_p50_mean_ms": 45.29887,
+            "onnxruntime_p50_mean_ms": 22.96182,
+            "pytorch_p50_run_std_ms": 9.288502920586826,
+            "onnxruntime_p50_run_std_ms": 7.671092807628519,
+            "pytorch_p50_run_range_ms": [
+                37.907399999999996,
+                55.62485
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                15.948550000000001,
+                32.1349
+            ],
+            "difference_ms": 22.33705,
+            "speed_ratio_pytorch_over_ort": 1.9727909198835285,
+            "ranges_overlap": false,
+            "welch_t_statistic": 4.146142875935728,
+            "welch_p_value": 0.003482276659979617,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 2732.215580472831,
+            "onnxruntime_throughput_mean": 6041.450913949457
+        }
+    },
+    "preflight": {
+        "experiment": "task7_pytorch_vs_onnx",
+        "timestamp": "2026-12-03 02:34:23",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 7.3,
+        "top_background_processes": [
+            "claude.exe (16%)",
+            "claude.exe (7%)",
+            "msedgewebview2.exe (6%)",
+            "System (4%)",
+            "svchost.exe (3%)"
+        ],
+        "available_ram_gb": 3.69,
+        "conditions_ok": true
+    }
+}

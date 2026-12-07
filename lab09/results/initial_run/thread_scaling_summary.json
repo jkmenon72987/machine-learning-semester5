@@ -1,0 +1,142 @@
+{
+    "task": "Task 4 - CPU thread scaling",
+    "thread_counts_requested": [
+        1,
+        2,
+        4,
+        8,
+        "max"
+    ],
+    "max_threads_detected": 8,
+    "physical_cores": 4,
+    "max_duplicates_listed_value": true,
+    "note": "max = 8 logical CPUs equals the listed value 8, so it was measured once and labelled '8 (max)'",
+    "thread_control": "torch.set_num_threads (intra-op OpenMP pool), restored after use",
+    "speedup_formula": "median latency with 1 thread / median latency with n threads",
+    "original_threads": 4,
+    "threads_after_experiment": 4,
+    "threads_restored": true,
+    "results": [
+        {
+            "batch_size": 1,
+            "threads": 1,
+            "label": "1",
+            "p50_ms": 1.8902,
+            "p95_ms": 2.3525599999999995,
+            "p99_ms": 2.685975000000001,
+            "mean_ms": 1.977514,
+            "throughput_images_per_s": 505.6854211904442,
+            "speedup": 1.0,
+            "ideal_speedup": 1,
+            "parallel_efficiency": 1.0
+        },
+        {
+            "batch_size": 1,
+            "threads": 2,
+            "label": "2",
+            "p50_ms": 1.72405,
+            "p95_ms": 1.992685,
+            "p99_ms": 2.1525880000000006,
+            "mean_ms": 1.707365,
+            "throughput_images_per_s": 585.6978443390841,
+            "speedup": 1.0963719149676634,
+            "ideal_speedup": 2,
+            "parallel_efficiency": 0.5481859574838317
+        },
+        {
+            "batch_size": 1,
+            "threads": 4,
+            "label": "4",
+            "p50_ms": 1.4053499999999999,
+            "p95_ms": 1.7852649999999999,
+            "p99_ms": 1.9226880000000002,
+            "mean_ms": 1.4538380000000004,
+            "throughput_images_per_s": 687.8345455270806,
+            "speedup": 1.3450030241576834,
+            "ideal_speedup": 4,
+            "parallel_efficiency": 0.33625075603942084
+        },
+        {
+            "batch_size": 1,
+            "threads": 8,
+            "label": "8 (max)",
+            "p50_ms": 1.65235,
+            "p95_ms": 1.89946,
+            "p99_ms": 2.1205400000000005,
+            "mean_ms": 1.6265149999999997,
+            "throughput_images_per_s": 614.8114219665973,
+            "speedup": 1.143946500438769,
+            "ideal_speedup": 8,
+            "parallel_efficiency": 0.14299331255484612
+        },
+        {
+            "batch_size": 64,
+            "threads": 1,
+            "label": "1",
+            "p50_ms": 70.212,
+            "p95_ms": 80.625985,
+            "p99_ms": 87.53738300000005,
+            "mean_ms": 71.295708,
+            "throughput_images_per_s": 897.6697447201169,
+            "speedup": 1.0,
+            "ideal_speedup": 1,
+            "parallel_efficiency": 1.0
+        },
+        {
+            "batch_size": 64,
+            "threads": 2,
+            "label": "2",
+            "p50_ms": 49.036500000000004,
+            "p95_ms": 55.775000000000006,
+            "p99_ms": 56.379594000000004,
+            "mean_ms": 48.570775999999995,
+            "throughput_images_per_s": 1317.6647620371557,
+            "speedup": 1.431831390902695,
+            "ideal_speedup": 2,
+            "parallel_efficiency": 0.7159156954513475
+        },
+        {
+            "batch_size": 64,
+            "threads": 4,
+            "label": "4",
+            "p50_ms": 29.4655,
+            "p95_ms": 31.773629999999997,
+            "p99_ms": 32.292562000000004,
+            "mean_ms": 28.925816,
+            "throughput_images_per_s": 2212.556423645922,
+            "speedup": 2.3828545247832214,
+            "ideal_speedup": 4,
+            "parallel_efficiency": 0.5957136311958053
+        },
+        {
+            "batch_size": 64,
+            "threads": 8,
+            "label": "8 (max)",
+            "p50_ms": 25.45375,
+            "p95_ms": 26.809955000000002,
+            "p99_ms": 27.375624,
+            "mean_ms": 25.491609000000004,
+            "throughput_images_per_s": 2510.630066544642,
+            "speedup": 2.7584147718901932,
+            "ideal_speedup": 8,
+            "parallel_efficiency": 0.34480184648627416
+        }
+    ],
+    "preflight": {
+        "experiment": "task4_threads",
+        "timestamp": "2026-12-03 02:20:43",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 5.5,
+        "top_background_processes": [
+            "Code.exe (13%)",
+            "msedgewebview2.exe (6%)",
+            "System (4%)",
+            "svchost.exe (3%)",
+            "msedgewebview2.exe (2%)"
+        ],
+        "available_ram_gb": 3.83,
+        "conditions_ok": true
+    }
+}

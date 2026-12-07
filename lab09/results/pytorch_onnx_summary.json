@@ -1,0 +1,352 @@
+{
+    "task": "Task 7 - PyTorch vs ONNX Runtime",
+    "versions": {
+        "torch": "2.3.1+cpu",
+        "onnxruntime": "1.18.0"
+    },
+    "settings": {
+        "threads_both": 4,
+        "ort_execution_mode": "sequential",
+        "ort_inter_op_threads": 1,
+        "ort_provider": "CPUExecutionProvider",
+        "warmup": 10,
+        "repetitions": 100,
+        "runs_per_runtime": 5,
+        "batch_sizes": [
+            1,
+            8,
+            32,
+            128
+        ],
+        "run_order": "interleaved, alternating first runtime, fresh process per run"
+    },
+    "compatibility": {
+        "onnx_file": "lab08/exports/baseline.onnx",
+        "onnx_input_shape": [
+            "batch",
+            1,
+            28,
+            28
+        ],
+        "workload_input_shape": [
+            1,
+            1,
+            28,
+            28
+        ],
+        "shape_compatible": true,
+        "max_abs_difference_64_images": 4.76837158203125e-06,
+        "tolerance": 0.0001,
+        "outputs_match": true,
+        "top1_agreement": 1.0,
+        "note": "Lab 8 export replaces AdaptiveAvgPool2d(4x4) on the 7x7 map with an exact constant-matrix pooling (P @ X @ P^T); weights unchanged, input fixed at 28x28, batch dynamic - identical to this workload."
+    },
+    "decision_rule": "difference exceeds run-to-run variation if the exact two-sided Mann-Whitney U test on the 5 vs 5 per-run p50 values gives p < 0.05 (amendment 1; the original rule - non-overlapping ranges and Welch p < 0.05 - is still reported)",
+    "statistics_note": "The 100 samples within a run are autocorrelated (shared machine state), so they are not used as independent observations for any p-value.",
+    "batch1_pooled_500_samples": {
+        "pytorch": {
+            "count": 500,
+            "mean_ms": 1.059945,
+            "std_ms": 0.15825677036301308,
+            "min_ms": 0.8446,
+            "p50_ms": 1.02345,
+            "p95_ms": 1.329825,
+            "p99_ms": 1.5377349999999992,
+            "max_ms": 2.8778
+        },
+        "onnxruntime": {
+            "count": 500,
+            "mean_ms": 0.25718420000000003,
+            "std_ms": 0.11580693339348905,
+            "min_ms": 0.1381,
+            "p50_ms": 0.25260000000000005,
+            "p95_ms": 0.4880899999999997,
+            "p99_ms": 0.6244469999999999,
+            "max_ms": 1.5633
+        }
+    },
+    "per_batch_size": {
+        "1": {
+            "observations": "5 per-run p50 values per runtime (independent fresh processes)",
+            "pytorch_p50_per_run_ms": [
+                0.97035,
+                0.99245,
+                1.09975,
+                1.01605,
+                1.0093
+            ],
+            "onnxruntime_p50_per_run_ms": [
+                0.2708,
+                0.2614,
+                0.15815,
+                0.2692,
+                0.1475
+            ],
+            "pytorch_p50_mean_ms": 1.01758,
+            "onnxruntime_p50_mean_ms": 0.22141000000000002,
+            "pytorch_p50_run_std_ms": 0.04920619371583214,
+            "onnxruntime_p50_run_std_ms": 0.06282310880559797,
+            "pytorch_p50_run_cv": 0.04835609359051096,
+            "onnxruntime_p50_run_cv": 0.28374106321122783,
+            "pytorch_p50_run_range_ms": [
+                0.97035,
+                1.09975
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                0.1475,
+                0.2708
+            ],
+            "difference_of_means_ms": 0.7961699999999999,
+            "per_pair_ratio_pytorch_over_ort": [
+                3.583,
+                3.797,
+                6.954,
+                3.774,
+                6.843
+            ],
+            "geometric_mean_ratio": 4.75987087044312,
+            "ranges_overlap": false,
+            "mann_whitney_u": 25.0,
+            "mann_whitney_exact_p_two_sided": 0.007936507936507936,
+            "welch_t_statistic": 22.30948472914771,
+            "welch_p_value": 3.533538234611171e-08,
+            "paired_log_t_p_value": 0.0005056266996795328,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 944.1901598355183,
+            "onnxruntime_throughput_mean": 4066.294202933525
+        },
+        "8": {
+            "observations": "5 per-run p50 values per runtime (independent fresh processes)",
+            "pytorch_p50_per_run_ms": [
+                3.2291,
+                3.18465,
+                3.40965,
+                3.262,
+                3.2135
+            ],
+            "onnxruntime_p50_per_run_ms": [
+                1.24025,
+                1.27405,
+                1.16395,
+                0.77815,
+                0.8163
+            ],
+            "pytorch_p50_mean_ms": 3.25978,
+            "onnxruntime_p50_mean_ms": 1.05454,
+            "pytorch_p50_run_std_ms": 0.08830849760923358,
+            "onnxruntime_p50_run_std_ms": 0.23863838857149533,
+            "pytorch_p50_run_cv": 0.02709032438055132,
+            "onnxruntime_p50_run_cv": 0.22629619414293942,
+            "pytorch_p50_run_range_ms": [
+                3.18465,
+                3.40965
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                0.77815,
+                1.27405
+            ],
+            "difference_of_means_ms": 2.20524,
+            "per_pair_ratio_pytorch_over_ort": [
+                2.604,
+                2.5,
+                2.929,
+                4.192,
+                3.937
+            ],
+            "geometric_mean_ratio": 3.1590348938254156,
+            "ranges_overlap": false,
+            "mann_whitney_u": 25.0,
+            "mann_whitney_exact_p_two_sided": 0.007936507936507936,
+            "welch_t_statistic": 19.379034721023682,
+            "welch_p_value": 5.91331181537883e-06,
+            "paired_log_t_p_value": 0.00041512270498027395,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 2313.4789395889243,
+            "onnxruntime_throughput_mean": 7443.309475803033
+        },
+        "32": {
+            "observations": "5 per-run p50 values per runtime (independent fresh processes)",
+            "pytorch_p50_per_run_ms": [
+                10.2315,
+                10.0471,
+                10.41665,
+                10.37605,
+                10.30865
+            ],
+            "onnxruntime_p50_per_run_ms": [
+                4.4183,
+                4.41065,
+                3.9679,
+                4.2791999999999994,
+                3.64705
+            ],
+            "pytorch_p50_mean_ms": 10.27599,
+            "onnxruntime_p50_mean_ms": 4.144620000000001,
+            "pytorch_p50_run_std_ms": 0.14597423317147434,
+            "onnxruntime_p50_run_std_ms": 0.3326373186369804,
+            "pytorch_p50_run_cv": 0.014205369329035386,
+            "onnxruntime_p50_run_cv": 0.08025761556837065,
+            "pytorch_p50_run_range_ms": [
+                10.0471,
+                10.41665
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                3.64705,
+                4.4183
+            ],
+            "difference_of_means_ms": 6.1313699999999995,
+            "per_pair_ratio_pytorch_over_ort": [
+                2.316,
+                2.278,
+                2.625,
+                2.425,
+                2.827
+            ],
+            "geometric_mean_ratio": 2.4857865144556377,
+            "ranges_overlap": false,
+            "mann_whitney_u": 25.0,
+            "mann_whitney_exact_p_two_sided": 0.007936507936507936,
+            "welch_t_statistic": 37.742255715853965,
+            "welch_p_value": 7.698916814236304e-08,
+            "paired_log_t_p_value": 2.309785067521511e-05,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 3107.9921782246524,
+            "onnxruntime_throughput_mean": 8145.887433990486
+        },
+        "128": {
+            "observations": "5 per-run p50 values per runtime (independent fresh processes)",
+            "pytorch_p50_per_run_ms": [
+                37.7046,
+                36.988299999999995,
+                38.597899999999996,
+                38.090050000000005,
+                38.70795
+            ],
+            "onnxruntime_p50_per_run_ms": [
+                19.5205,
+                19.503999999999998,
+                16.63595,
+                17.54985,
+                16.4668
+            ],
+            "pytorch_p50_mean_ms": 38.017759999999996,
+            "onnxruntime_p50_mean_ms": 17.93542,
+            "pytorch_p50_run_std_ms": 0.7028526831776346,
+            "onnxruntime_p50_run_std_ms": 1.4972519020692534,
+            "pytorch_p50_run_cv": 0.0184874827758825,
+            "onnxruntime_p50_run_cv": 0.08348016952316999,
+            "pytorch_p50_run_range_ms": [
+                36.988299999999995,
+                38.70795
+            ],
+            "onnxruntime_p50_run_range_ms": [
+                16.4668,
+                19.5205
+            ],
+            "difference_of_means_ms": 20.082339999999995,
+            "per_pair_ratio_pytorch_over_ort": [
+                1.932,
+                1.896,
+                2.32,
+                2.17,
+                2.351
+            ],
+            "geometric_mean_ratio": 2.1252882914246114,
+            "ranges_overlap": false,
+            "mann_whitney_u": 25.0,
+            "mann_whitney_exact_p_two_sided": 0.007936507936507936,
+            "welch_t_statistic": 27.14937967668718,
+            "welch_p_value": 3.126043784095998e-07,
+            "paired_log_t_p_value": 7.406562733253129e-05,
+            "difference_exceeds_run_to_run_variation": true,
+            "faster_runtime": "ONNX Runtime",
+            "pytorch_throughput_mean": 3381.923426761665,
+            "onnxruntime_throughput_mean": 7269.4055517179895
+        }
+    },
+    "preflight": {
+        "experiment": "task7_pytorch_vs_onnx",
+        "timestamp": "2026-12-03 03:00:16",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 7.3,
+        "top_background_processes": [
+            "claude.exe (13% of one logical CPU = 1.6% of machine)",
+            "msedgewebview2.exe (9% of one logical CPU = 1.1% of machine)",
+            "System (5% of one logical CPU = 0.7% of machine)",
+            "claude.exe (4% of one logical CPU = 0.5% of machine)",
+            "svchost.exe (4% of one logical CPU = 0.5% of machine)"
+        ],
+        "available_ram_gb": 4.71,
+        "conditions_ok": true
+    },
+    "monitor": {
+        "duration_s": 121.61975574493408,
+        "effective_clock_mhz_mean": 3712.8898305084745,
+        "effective_clock_mhz_min": 3005.2,
+        "effective_clock_mhz_max": 4089.1,
+        "clock_samples": 118,
+        "clock_source": "typeperf \\Processor Information(_Total)\\% Processor Performance x 2800 MHz",
+        "background_cpu_seconds_total": 100.703125,
+        "background_share_of_machine_percent": 10.350202191985847,
+        "background_top_processes": [
+            {
+                "process": "MsMpEng.exe",
+                "cpu_seconds": 25.97,
+                "share_of_machine_percent": 2.67
+            },
+            {
+                "process": "svchost.exe",
+                "cpu_seconds": 20.16,
+                "share_of_machine_percent": 2.07
+            },
+            {
+                "process": "claude.exe",
+                "cpu_seconds": 15.27,
+                "share_of_machine_percent": 1.57
+            },
+            {
+                "process": "msedgewebview2.exe",
+                "cpu_seconds": 11.88,
+                "share_of_machine_percent": 1.22
+            },
+            {
+                "process": "Code.exe",
+                "cpu_seconds": 7.05,
+                "share_of_machine_percent": 0.72
+            },
+            {
+                "process": "System",
+                "cpu_seconds": 6.17,
+                "share_of_machine_percent": 0.63
+            },
+            {
+                "process": "chrome.exe",
+                "cpu_seconds": 2.62,
+                "share_of_machine_percent": 0.27
+            },
+            {
+                "process": "dwm.exe",
+                "cpu_seconds": 1.42,
+                "share_of_machine_percent": 0.15
+            }
+        ],
+        "raw_clock_file": "lab09/results/monitor/task7_pytorch_vs_onnx.csv",
+        "per_run_mean_clock_mhz": {
+            "pytorch_1": 3710.915384615384,
+            "onnxruntime_1": 3666.0090909090914,
+            "onnxruntime_2": 3676.75,
+            "pytorch_2": 3707.876923076923,
+            "pytorch_3": 3691.0,
+            "onnxruntime_3": 3858.1090909090913,
+            "onnxruntime_4": 3682.94,
+            "pytorch_4": 3751.4076923076927,
+            "pytorch_5": 3709.8384615384616,
+            "onnxruntime_5": 3666.8454545454547
+        }
+    }
+}

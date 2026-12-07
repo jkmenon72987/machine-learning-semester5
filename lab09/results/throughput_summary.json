@@ -1,0 +1,150 @@
+{
+    "task": "Task 3 - throughput vs batch size",
+    "formula": "throughput = batch_size * repetitions / total timed inference time",
+    "threads": 4,
+    "warmup_iterations": 10,
+    "repetitions": 100,
+    "trials": 3,
+    "per_batch_size": [
+        {
+            "batch_size": 1,
+            "throughput_mean": 672.3169923937205,
+            "throughput_std": 225.06925589086978,
+            "throughput_min": 499.80332739067165,
+            "throughput_max": 926.9051840880041,
+            "batch_latency_p50_ms_mean": 1.1141833333333333
+        },
+        {
+            "batch_size": 2,
+            "throughput_mean": 1099.8146503995372,
+            "throughput_std": 121.59285428012564,
+            "throughput_min": 959.5372727455908,
+            "throughput_max": 1175.1026305259938,
+            "batch_latency_p50_ms_mean": 1.7497
+        },
+        {
+            "batch_size": 4,
+            "throughput_mean": 1508.6856252079394,
+            "throughput_std": 321.9926387833633,
+            "throughput_min": 1137.9749053773867,
+            "throughput_max": 1718.7276431130797,
+            "batch_latency_p50_ms_mean": 2.4369666666666667
+        },
+        {
+            "batch_size": 8,
+            "throughput_mean": 2316.756483982869,
+            "throughput_std": 40.05816923192992,
+            "throughput_min": 2277.4426141397307,
+            "throughput_max": 2357.5196182468476,
+            "batch_latency_p50_ms_mean": 3.3575833333333334
+        },
+        {
+            "batch_size": 16,
+            "throughput_mean": 2856.218306700437,
+            "throughput_std": 39.55442618056469,
+            "throughput_min": 2811.568832564574,
+            "throughput_max": 2886.8719677695185,
+            "batch_latency_p50_ms_mean": 5.598416666666667
+        },
+        {
+            "batch_size": 32,
+            "throughput_mean": 3018.581322532867,
+            "throughput_std": 58.62237741332859,
+            "throughput_min": 2969.5939562823796,
+            "throughput_max": 3083.5319160007357,
+            "batch_latency_p50_ms_mean": 10.654166666666667
+        },
+        {
+            "batch_size": 64,
+            "throughput_mean": 3209.769958290254,
+            "throughput_std": 42.69799871551036,
+            "throughput_min": 3180.2582290175505,
+            "throughput_max": 3258.7298061860265,
+            "batch_latency_p50_ms_mean": 20.22791666666667
+        },
+        {
+            "batch_size": 128,
+            "throughput_mean": 3285.7036896042346,
+            "throughput_std": 53.5117635104349,
+            "throughput_min": 3227.293462862436,
+            "throughput_max": 3332.3642575087597,
+            "batch_latency_p50_ms_mean": 38.83775
+        }
+    ],
+    "plateau_rule": "first batch size where doubling it gains < 10% throughput",
+    "plateau_batch_size": 16,
+    "gain_at_next_batch_size": 0.056845450311532764,
+    "best_batch_size": 128,
+    "best_throughput_images_per_s": 3285.7036896042346,
+    "speedup_best_vs_batch1": 4.887134680183823,
+    "preflight": {
+        "experiment": "task3_throughput",
+        "timestamp": "2026-12-03 02:58:10",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 12.6,
+        "top_background_processes": [
+            "Code.exe (29% of one logical CPU = 3.6% of machine)",
+            "claude.exe (9% of one logical CPU = 1.1% of machine)",
+            "msedgewebview2.exe (8% of one logical CPU = 1.0% of machine)",
+            "System (5% of one logical CPU = 0.6% of machine)",
+            "svchost.exe (4% of one logical CPU = 0.5% of machine)"
+        ],
+        "available_ram_gb": 4.73,
+        "conditions_ok": true
+    },
+    "monitor": {
+        "duration_s": 30.99500560760498,
+        "effective_clock_mhz_mean": 3901.003448275862,
+        "effective_clock_mhz_min": 3772.0,
+        "effective_clock_mhz_max": 4048.6,
+        "clock_samples": 29,
+        "clock_source": "typeperf \\Processor Information(_Total)\\% Processor Performance x 2800 MHz",
+        "background_cpu_seconds_total": 18.390625,
+        "background_share_of_machine_percent": 7.416769508297673,
+        "background_top_processes": [
+            {
+                "process": "claude.exe",
+                "cpu_seconds": 6.19,
+                "share_of_machine_percent": 2.5
+            },
+            {
+                "process": "msedgewebview2.exe",
+                "cpu_seconds": 4.11,
+                "share_of_machine_percent": 1.66
+            },
+            {
+                "process": "Code.exe",
+                "cpu_seconds": 3.02,
+                "share_of_machine_percent": 1.22
+            },
+            {
+                "process": "System",
+                "cpu_seconds": 1.62,
+                "share_of_machine_percent": 0.66
+            },
+            {
+                "process": "svchost.exe",
+                "cpu_seconds": 1.39,
+                "share_of_machine_percent": 0.56
+            },
+            {
+                "process": "MsMpEng.exe",
+                "cpu_seconds": 0.61,
+                "share_of_machine_percent": 0.25
+            },
+            {
+                "process": "MemCompression",
+                "cpu_seconds": 0.39,
+                "share_of_machine_percent": 0.16
+            },
+            {
+                "process": "chrome.exe",
+                "cpu_seconds": 0.33,
+                "share_of_machine_percent": 0.13
+            }
+        ],
+        "raw_clock_file": "lab09/results/monitor/task3_throughput.csv"
+    }
+}

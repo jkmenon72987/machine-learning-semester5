@@ -1,0 +1,97 @@
+{
+    "task": "Task 3 - throughput vs batch size",
+    "formula": "throughput = batch_size * repetitions / total timed inference time",
+    "threads": 4,
+    "warmup_iterations": 10,
+    "repetitions": 100,
+    "trials": 3,
+    "per_batch_size": [
+        {
+            "batch_size": 1,
+            "throughput_mean": 678.6451782833622,
+            "throughput_std": 24.765508169498755,
+            "throughput_min": 663.1853855162963,
+            "throughput_max": 707.2095773149797,
+            "batch_latency_p50_ms_mean": 1.4287666666666667
+        },
+        {
+            "batch_size": 2,
+            "throughput_mean": 818.0893718370957,
+            "throughput_std": 11.739275098043032,
+            "throughput_min": 805.392910931598,
+            "throughput_max": 828.5498389299115,
+            "batch_latency_p50_ms_mean": 2.4415833333333334
+        },
+        {
+            "batch_size": 4,
+            "throughput_mean": 1161.0335464438326,
+            "throughput_std": 22.57090977954548,
+            "throughput_min": 1136.2377463860537,
+            "throughput_max": 1180.3828630835553,
+            "batch_latency_p50_ms_mean": 3.4426666666666668
+        },
+        {
+            "batch_size": 8,
+            "throughput_mean": 1553.9277778629928,
+            "throughput_std": 25.329347760200562,
+            "throughput_min": 1533.4377604448198,
+            "throughput_max": 1582.247499505053,
+            "batch_latency_p50_ms_mean": 5.2340333333333335
+        },
+        {
+            "batch_size": 16,
+            "throughput_mean": 1850.6392078399701,
+            "throughput_std": 27.49015593396407,
+            "throughput_min": 1822.2985562839683,
+            "throughput_max": 1877.1915478042667,
+            "batch_latency_p50_ms_mean": 8.769366666666667
+        },
+        {
+            "batch_size": 32,
+            "throughput_mean": 2068.3065353704637,
+            "throughput_std": 25.18198965854723,
+            "throughput_min": 2039.8754860003346,
+            "throughput_max": 2087.803080501251,
+            "batch_latency_p50_ms_mean": 15.958483333333334
+        },
+        {
+            "batch_size": 64,
+            "throughput_mean": 2181.2514405159914,
+            "throughput_std": 12.310147680089674,
+            "throughput_min": 2171.4464897396956,
+            "throughput_max": 2195.0666562858305,
+            "batch_latency_p50_ms_mean": 29.9328
+        },
+        {
+            "batch_size": 128,
+            "throughput_mean": 2301.9855446194224,
+            "throughput_std": 14.131881914137768,
+            "throughput_min": 2286.037310950742,
+            "throughput_max": 2312.951394826242,
+            "batch_latency_p50_ms_mean": 56.015616666666666
+        }
+    ],
+    "plateau_rule": "first batch size where doubling it gains < 10% throughput",
+    "plateau_batch_size": 32,
+    "gain_at_next_batch_size": 0.05460743038521487,
+    "best_batch_size": 128,
+    "best_throughput_images_per_s": 2301.9855446194224,
+    "speedup_best_vs_batch1": 3.39203109118422,
+    "preflight": {
+        "experiment": "task3_throughput",
+        "timestamp": "2026-12-03 02:19:49",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 5.8,
+        "top_background_processes": [
+            "Code.exe (14%)",
+            "msedgewebview2.exe (7%)",
+            "svchost.exe (4%)",
+            "msedgewebview2.exe (3%)",
+            "System (3%)"
+        ],
+        "available_ram_gb": 3.73,
+        "conditions_ok": true
+    }
+}

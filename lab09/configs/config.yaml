@@ -1,0 +1,79 @@
+# Lab 9: Benchmarking and Acceleration Concepts - shared configuration.
+# Paths are relative to the project root. Values here ARE the benchmark protocol
+# parameters (see lab09/benchmark_protocol.md); change them only with the protocol.
+
+seed: 42
+
+model:
+  architecture: "OversizedCNN"                      # lab07/src/models.py
+  checkpoint: "lab07/checkpoints/teacher_baseline.pth"
+  onnx: "lab08/exports/baseline.onnx"               # validated in Lab 8 (max diff 3.8e-6)
+
+data:
+  root: "data"                  # existing local Fashion-MNIST copy (not downloaded)
+  normalize_mean: 0.2860
+  normalize_std: 0.3530
+  input_shape: [1, 28, 28]      # one sample = 1 x 28 x 28 float32 = 3,136 bytes
+
+protocol:
+  warmup_iterations: 10
+  repetitions: 100
+  default_threads: 4            # PyTorch default on this CPU (= physical cores)
+  timer: "time.perf_counter_ns"
+  # Rule: background CPU load must be below this before measuring, else a warning is logged.
+  max_background_cpu_percent: 15
+
+latency:
+  cold_start_processes: 5       # fresh Python processes, each measuring its first inference
+
+throughput:
+  batch_sizes: [1, 2, 4, 8, 16, 32, 64, 128]
+  trials: 3                     # independent repeats of the whole sweep
+  plateau_threshold: 0.10       # "stops improving": next batch size gains < 10 %
+
+threads:
+  counts: [1, 2, 4, 8]          # "max" is added from the detected logical CPU count
+  batch_sizes: [1, 64]          # single-sample latency and a batched workload
+
+roofline:
+  matmul_sizes: [128, 256, 512, 1024, 2048]
+  matmul_threads: [1, 4]
+  matmul_warmup: 3
+  # Elements per FP32 array for c = a + b (3 arrays live at once).
+  # 2^26 elements = 256 MiB per array, 768 MiB total: large enough to exceed the
+  # 4 MB L3 cache by far, small enough for 15 GB RAM.
+  add_sizes: [16384, 262144, 4194304, 33554432, 67108864]
+  add_warmup: 3
+  min_repeats: 10
+  min_seconds: 0.5              # repeat each op until both limits are reached
+
+peak_performance:
+  source_cpu_specs: "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-5-7520u.html"
+  # Zen 2 FP pipes: 4 pipes, FP multiply/FMA on 2 of them (P0, P1), 256 bits wide
+  # -> 2 FMA x 8 FP32 lanes x 2 FLOP = 32 FP32 FLOP/cycle/core
+  source_fp_pipes: "https://www.agner.org/optimize/microarchitecture.pdf (Agner Fog, The microarchitecture of Intel, AMD and VIA CPUs, ch. 22 AMD Zen, sec. 22.10, Table 22.1)"
+  source_flops_per_cycle: "https://en.wikipedia.org/wiki/Floating_point_operations_per_second"
+  cores: 4
+  base_clock_ghz: 2.8
+  max_boost_clock_ghz: 4.3
+  fp32_flops_per_cycle_per_core: 32   # Zen 2: 2 x 256-bit FMA pipes (Agner Fog; Wikipedia FLOPS table agrees)
+  default_tdp_w: 15
+
+energy:
+  country_iso_code: "POL"       # experiments run in Warsaw, Poland (primary region)
+  comparison_country_iso_code: "IND"   # secondary comparison only (laptop's Windows region setting)
+  measure_power_secs: 1
+  cpu_power_tdp_w: 15           # AMD published default TDP, passed as default_cpu_power
+  training:
+    epochs: 5                   # same recipe as the Lab 7 baseline training
+    batch_size: 128
+    learning_rate: 0.001
+    optimizer: "Adam"
+    train_val_split: [55000, 5000]
+  inference:
+    batch_size: 128             # classify the full 10,000-image test set once
+
+comparison:
+  runs_per_runtime: 5           # independent fresh-process runs, interleaved
+  batch_sizes: [1, 8, 32, 128]
+  onnx_tolerance: 1.0e-4

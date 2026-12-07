@@ -1,0 +1,387 @@
+[
+    {
+        "check": "exists results/hardware_environment.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/benchmark_protocol.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/latency_measurements.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/latency_cold_start.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/latency_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/throughput_results.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/throughput_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/thread_scaling_results.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/thread_scaling_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/roofline_results.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/roofline_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/energy_carbon_results.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/codecarbon_emissions.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/pytorch_onnx_results.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/pytorch_onnx_raw_latency.csv",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists results/pytorch_onnx_summary.json",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "plot opens latency_histogram.png",
+        "passed": true,
+        "detail": "(660, 1800, 4)"
+    },
+    {
+        "check": "plot opens throughput_vs_batch_size.png",
+        "passed": true,
+        "detail": "(690, 1125, 4)"
+    },
+    {
+        "check": "plot opens thread_scaling_speedup.png",
+        "passed": true,
+        "detail": "(690, 1125, 4)"
+    },
+    {
+        "check": "plot opens roofline_matmul_performance.png",
+        "passed": true,
+        "detail": "(690, 1125, 4)"
+    },
+    {
+        "check": "plot opens roofline_memory_bandwidth.png",
+        "passed": true,
+        "detail": "(690, 1125, 4)"
+    },
+    {
+        "check": "plot opens roofline_chart.png",
+        "passed": true,
+        "detail": "(720, 1125, 4)"
+    },
+    {
+        "check": "plot opens energy_training_vs_inference.png",
+        "passed": true,
+        "detail": "(690, 1125, 4)"
+    },
+    {
+        "check": "plot opens pytorch_vs_onnx.png",
+        "passed": true,
+        "detail": "(660, 1800, 4)"
+    },
+    {
+        "check": "exists README.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists report.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists benchmark_protocol.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists configs/config.yaml",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 protocol recorded before any measurement",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 protocol document unchanged since recording",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 seed 42 / warm-up 10 / repetitions 100",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 Chapter 12.4 checklist complete",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T2 10 warm-up + 100 measured samples",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T2 p50 matches raw data",
+        "passed": true,
+        "detail": "1.4558 ms"
+    },
+    {
+        "check": "T2 p95 matches raw data",
+        "passed": true,
+        "detail": "1.9780 ms"
+    },
+    {
+        "check": "T2 p99 matches raw data",
+        "passed": true,
+        "detail": "2.1902 ms"
+    },
+    {
+        "check": "T2 throughput matches raw data",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T2 cold start from 5 fresh processes",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 all 8 batch sizes x 3 trials",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 throughput = samples / total time",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 summary means match raw rows",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 plateau identified",
+        "passed": true,
+        "detail": "32"
+    },
+    {
+        "check": "T4 thread counts 1,2,4,8(max)",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 speedup = T1/Tn and ideal = n",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 original thread setting restored",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 matmul sizes 128..2048",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 FLOP/s = 2n^3/time",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 bandwidth = 3*4*N/time",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 matmul compute-bound, add memory-bound",
+        "passed": true,
+        "detail": "{('matmul', 'compute-bound'), ('elementwise_add', 'memory-bound')}"
+    },
+    {
+        "check": "T5 peak estimate has sources",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 training: energy and CO2 measured",
+        "passed": true,
+        "detail": "1.5001 Wh"
+    },
+    {
+        "check": "T6 inference: energy and CO2 measured",
+        "passed": true,
+        "detail": "0.0108 Wh"
+    },
+    {
+        "check": "T6 training = 5 epochs",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 raw CodeCarbon log has both runs",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T7 ONNX matches PyTorch within 1e-4",
+        "passed": true,
+        "detail": "4.77e-06"
+    },
+    {
+        "check": "T7 5 runs per runtime",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T7 pooled percentiles match raw data",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T7 verdict per batch size present",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: introduction",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: objectives",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: hardware and software environment",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: benchmark protocol",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 1",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 2",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 3",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 4",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 5",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 6",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: task 7",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: limitations",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers: conclusion",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "no co-author trailers in Lab 9 docs",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "no files > 5 MB in lab09",
+        "passed": true,
+        "detail": "[]"
+    },
+    {
+        "check": "no dataset copies in lab09",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "Labs 4, 6, 7, 8 unmodified",
+        "passed": true,
+        "detail": "clean"
+    },
+    {
+        "check": "nothing staged",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "no new commit (HEAD is the Lab 8 commit)",
+        "passed": true,
+        "detail": "98b3481 Complete Machine Learning Lab 8: Quantization and Export"
+    }
+]

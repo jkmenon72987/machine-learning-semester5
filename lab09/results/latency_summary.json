@@ -1,0 +1,143 @@
+{
+    "task": "Task 2 - single-sample latency",
+    "model": "OversizedCNN",
+    "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+    "batch_size": 1,
+    "threads": 4,
+    "warmup_iterations": 10,
+    "repetitions": 100,
+    "timer": "time.perf_counter_ns",
+    "measured": {
+        "count": 100,
+        "mean_ms": 1.1373,
+        "std_ms": 0.17728804388635602,
+        "min_ms": 0.8812,
+        "p50_ms": 1.0766499999999999,
+        "p95_ms": 1.5130549999999998,
+        "p99_ms": 1.6228920000000002,
+        "max_ms": 1.6617
+    },
+    "throughput_images_per_s": 879.2754770069465,
+    "warmup_in_process_ms": [
+        4.774,
+        1.2716,
+        1.088,
+        1.0007,
+        0.9681,
+        0.9595,
+        1.0139,
+        0.9791,
+        0.935,
+        0.9367
+    ],
+    "first_warmup_over_p50": 4.434124367250267,
+    "cold_start": {
+        "fresh_processes": 5,
+        "first_inference_ms": [
+            5.5722,
+            4.9188,
+            4.5331,
+            5.1966,
+            4.8448
+        ],
+        "first_inference_median_ms": 4.9188,
+        "first_inference_over_steady_p50": 4.568615613244788,
+        "model_load_ms_median": 33.3364
+    },
+    "slowest_measured_iterations": [
+        {
+            "iteration": 9,
+            "latency_ms": 1.6617
+        },
+        {
+            "iteration": 39,
+            "latency_ms": 1.6225
+        },
+        {
+            "iteration": 67,
+            "latency_ms": 1.6212
+        },
+        {
+            "iteration": 50,
+            "latency_ms": 1.5986
+        },
+        {
+            "iteration": 81,
+            "latency_ms": 1.5141
+        }
+    ],
+    "preflight": {
+        "experiment": "task2_latency",
+        "timestamp": "2026-12-03 02:57:22",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 7.6,
+        "top_background_processes": [
+            "msedgewebview2.exe (6% of one logical CPU = 0.7% of machine)",
+            "claude.exe (6% of one logical CPU = 0.7% of machine)",
+            "claude.exe (6% of one logical CPU = 0.7% of machine)",
+            "MsMpEng.exe (4% of one logical CPU = 0.5% of machine)",
+            "svchost.exe (4% of one logical CPU = 0.5% of machine)"
+        ],
+        "available_ram_gb": 4.73,
+        "conditions_ok": true
+    },
+    "monitor": {
+        "duration_s": 35.599915504455566,
+        "effective_clock_mhz_mean": 3498.79696969697,
+        "effective_clock_mhz_min": 3004.8,
+        "effective_clock_mhz_max": 3980.5,
+        "clock_samples": 33,
+        "clock_source": "typeperf \\Processor Information(_Total)\\% Processor Performance x 2800 MHz",
+        "background_cpu_seconds_total": 27.328125,
+        "background_share_of_machine_percent": 9.595572283233265,
+        "background_top_processes": [
+            {
+                "process": "MsMpEng.exe",
+                "cpu_seconds": 9.94,
+                "share_of_machine_percent": 3.49
+            },
+            {
+                "process": "claude.exe",
+                "cpu_seconds": 4.31,
+                "share_of_machine_percent": 1.51
+            },
+            {
+                "process": "Code.exe",
+                "cpu_seconds": 3.58,
+                "share_of_machine_percent": 1.26
+            },
+            {
+                "process": "System",
+                "cpu_seconds": 3.34,
+                "share_of_machine_percent": 1.17
+            },
+            {
+                "process": "msedgewebview2.exe",
+                "cpu_seconds": 2.73,
+                "share_of_machine_percent": 0.96
+            },
+            {
+                "process": "svchost.exe",
+                "cpu_seconds": 1.69,
+                "share_of_machine_percent": 0.59
+            },
+            {
+                "process": "chrome.exe",
+                "cpu_seconds": 0.61,
+                "share_of_machine_percent": 0.21
+            },
+            {
+                "process": "dwm.exe",
+                "cpu_seconds": 0.3,
+                "share_of_machine_percent": 0.1
+            }
+        ],
+        "raw_clock_file": "lab09/results/monitor/task2_latency.csv",
+        "segment_mean_clock_mhz": {
+            "cold_start": 3483.74375,
+            "protocol_run": 3980.5
+        }
+    }
+}

@@ -1,0 +1,163 @@
+{
+    "task": "Task 5 - roofline-style experiment",
+    "formulas": {
+        "matmul_flops_per_s": "2 * n^3 / time",
+        "add_bandwidth_bytes_per_s": "3 * 4 * N / time",
+        "matmul_intensity": "2n^3 / (12 n^2) = n/6 FLOP/byte (each matrix moved once)",
+        "add_intensity": "N / (12 N) = 1/12 FLOP/byte"
+    },
+    "timing": "warm-up 3, then repeat until >= 10 runs and >= 0.5 s; median time reported",
+    "peak_performance": {
+        "cpu_model": "AMD Ryzen 5 7520U (Zen 2)",
+        "cores": 4,
+        "base_clock_ghz": 2.8,
+        "max_boost_clock_ghz": 4.3,
+        "default_tdp_w": 15,
+        "fp32_flops_per_cycle_per_core": 32,
+        "formula": "cores x FP32 FLOPs/cycle/core x clock",
+        "peak_gflops_1core_base": 89.6,
+        "peak_gflops_1core_boost": 137.6,
+        "peak_gflops_4core_base": 358.4,
+        "peak_gflops_4core_boost": 550.4,
+        "sources": {
+            "cores_clocks_tdp": "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-5-7520u.html",
+            "flops_per_cycle": "https://en.wikipedia.org/wiki/Floating_point_operations_per_second (table 'Floating-point operations per clock cycle per core': Zen 2, AVX2 & FMA 256-bit, FP32 = 32)"
+        },
+        "assumptions": [
+            "AMD does not publish a peak FLOP/s figure for this CPU; the value is derived, not published.",
+            "Assumes both 256-bit FMA pipes are busy every cycle on every core (never reached in practice).",
+            "The boost clock (4.3 GHz) is a single/lightly-threaded maximum; all-core clocks under the 15 W limit are lower, so the base-clock value is the more realistic multi-core ceiling.",
+            "The 486 GFLOPS figure seen in some tables for the 7520U belongs to its integrated Radeon 610M GPU, not the CPU, and is not used.",
+            "No published peak memory bandwidth was found (AMD lists LPDDR5-5500, 2 channels, but not the bus width), so the memory roof uses the measured bandwidth."
+        ]
+    },
+    "measured_memory_bandwidth_gbs": 18.942902830474946,
+    "measured_bandwidth_basis": "element-wise add, N = 67,108,864 (768 MiB moved), 4 threads; arrays >> 4 MB L3",
+    "ridge_point_flop_per_byte_base_clock": 18.92001469930013,
+    "best_matmul_4_threads": {
+        "n": 512,
+        "gflops": 154.77582725516763,
+        "fraction_of_peak_base": 0.43185219658249896,
+        "fraction_of_peak_boost": 0.28120608149558074
+    },
+    "best_matmul_1_thread": {
+        "n": 256,
+        "gflops": 62.50243457204061,
+        "fraction_of_1core_peak_boost": 0.4542328093898301
+    },
+    "largest_add": {
+        "N": 67108864,
+        "gflops": 1.4984858360435374,
+        "bandwidth_gbs": 17.98183003252245,
+        "fraction_of_peak_base_flops": 0.004181043069317906
+    },
+    "classification_4_threads": [
+        {
+            "workload": "matmul",
+            "size": 128,
+            "arithmetic_intensity": 21.333333333333332,
+            "achieved_gflops": 123.72578171091446,
+            "roofline_attainable_gflops": 358.4,
+            "fraction_of_attainable": 0.3452170248630426,
+            "classification": "compute-bound"
+        },
+        {
+            "workload": "matmul",
+            "size": 256,
+            "arithmetic_intensity": 42.666666666666664,
+            "achieved_gflops": 152.72841147018661,
+            "roofline_attainable_gflops": 358.4,
+            "fraction_of_attainable": 0.42613954093244033,
+            "classification": "compute-bound"
+        },
+        {
+            "workload": "matmul",
+            "size": 512,
+            "arithmetic_intensity": 85.33333333333333,
+            "achieved_gflops": 154.77582725516763,
+            "roofline_attainable_gflops": 358.4,
+            "fraction_of_attainable": 0.43185219658249896,
+            "classification": "compute-bound"
+        },
+        {
+            "workload": "matmul",
+            "size": 1024,
+            "arithmetic_intensity": 170.66666666666666,
+            "achieved_gflops": 131.8518120475714,
+            "roofline_attainable_gflops": 358.4,
+            "fraction_of_attainable": 0.36789010057916127,
+            "classification": "compute-bound"
+        },
+        {
+            "workload": "matmul",
+            "size": 2048,
+            "arithmetic_intensity": 341.3333333333333,
+            "achieved_gflops": 128.42447965637592,
+            "roofline_attainable_gflops": 358.4,
+            "fraction_of_attainable": 0.3583272311840846,
+            "classification": "compute-bound"
+        },
+        {
+            "workload": "elementwise_add",
+            "size": 16384,
+            "arithmetic_intensity": 0.08333333333333333,
+            "achieved_gflops": 3.900952380952381,
+            "roofline_attainable_gflops": 1.5785752358729122,
+            "fraction_of_attainable": 2.4711855933779763,
+            "classification": "memory-bound"
+        },
+        {
+            "workload": "elementwise_add",
+            "size": 262144,
+            "arithmetic_intensity": 0.08333333333333333,
+            "achieved_gflops": 10.082461538461539,
+            "roofline_attainable_gflops": 1.5785752358729122,
+            "fraction_of_attainable": 6.387064302884616,
+            "classification": "memory-bound"
+        },
+        {
+            "workload": "elementwise_add",
+            "size": 4194304,
+            "arithmetic_intensity": 0.08333333333333333,
+            "achieved_gflops": 1.6147464870067372,
+            "roofline_attainable_gflops": 1.5785752358729122,
+            "fraction_of_attainable": 1.0229138594802694,
+            "classification": "memory-bound"
+        },
+        {
+            "workload": "elementwise_add",
+            "size": 33554432,
+            "arithmetic_intensity": 0.08333333333333333,
+            "achieved_gflops": 1.578575235872912,
+            "roofline_attainable_gflops": 1.5785752358729122,
+            "fraction_of_attainable": 0.9999999999999999,
+            "classification": "memory-bound"
+        },
+        {
+            "workload": "elementwise_add",
+            "size": 67108864,
+            "arithmetic_intensity": 0.08333333333333333,
+            "achieved_gflops": 1.4984858360435374,
+            "roofline_attainable_gflops": 1.5785752358729122,
+            "fraction_of_attainable": 0.9492647559588204,
+            "classification": "memory-bound"
+        }
+    ],
+    "preflight": {
+        "experiment": "task5_roofline",
+        "timestamp": "2026-12-03 02:21:54",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 6.4,
+        "top_background_processes": [
+            "Code.exe (11%)",
+            "claude.exe (6%)",
+            "msedgewebview2.exe (5%)",
+            "claude.exe (4%)",
+            "svchost.exe (3%)"
+        ],
+        "available_ram_gb": 3.69,
+        "conditions_ok": true
+    }
+}

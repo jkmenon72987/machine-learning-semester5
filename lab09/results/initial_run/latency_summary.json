@@ -1,0 +1,86 @@
+{
+    "task": "Task 2 - single-sample latency",
+    "model": "OversizedCNN",
+    "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+    "batch_size": 1,
+    "threads": 4,
+    "warmup_iterations": 10,
+    "repetitions": 100,
+    "timer": "time.perf_counter_ns",
+    "measured": {
+        "count": 100,
+        "mean_ms": 1.4871229999999998,
+        "std_ms": 0.20279290618507814,
+        "min_ms": 1.1361,
+        "p50_ms": 1.4558499999999999,
+        "p95_ms": 1.97804,
+        "p99_ms": 2.1901610000000002,
+        "max_ms": 2.2259
+    },
+    "throughput_images_per_s": 672.4393342043664,
+    "warmup_in_process_ms": [
+        6.6169,
+        1.3536,
+        1.2558,
+        1.2708,
+        1.3614,
+        1.2409,
+        1.9485,
+        1.321,
+        1.1307,
+        1.2921
+    ],
+    "first_warmup_over_p50": 4.545042415083972,
+    "cold_start": {
+        "fresh_processes": 5,
+        "first_inference_ms": [
+            33.7057,
+            7.4611,
+            7.5916,
+            9.4271,
+            7.0766
+        ],
+        "first_inference_median_ms": 7.5916,
+        "first_inference_over_steady_p50": 5.214548202081259,
+        "model_load_ms_median": 31.3477
+    },
+    "slowest_measured_iterations": [
+        {
+            "iteration": 72,
+            "latency_ms": 2.2259
+        },
+        {
+            "iteration": 32,
+            "latency_ms": 2.1898
+        },
+        {
+            "iteration": 66,
+            "latency_ms": 2.0565
+        },
+        {
+            "iteration": 76,
+            "latency_ms": 2.0285
+        },
+        {
+            "iteration": 98,
+            "latency_ms": 1.9997
+        }
+    ],
+    "preflight": {
+        "experiment": "task2_latency",
+        "timestamp": "2026-12-03 02:18:57",
+        "on_ac_power": true,
+        "battery_percent": 100,
+        "power_plan": "Balanced",
+        "background_cpu_percent_2s": 12.1,
+        "top_background_processes": [
+            "AMDRSServ.exe (11%)",
+            "dwm.exe (10%)",
+            "Code.exe (10%)",
+            "Code.exe (10%)",
+            "System (7%)"
+        ],
+        "available_ram_gb": 3.72,
+        "conditions_ok": true
+    }
+}

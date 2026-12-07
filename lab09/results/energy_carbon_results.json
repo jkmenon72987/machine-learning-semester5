@@ -1,0 +1,281 @@
+{
+    "task": "Task 6 - energy and carbon estimation (CodeCarbon)",
+    "codecarbon_version": "2.4.2",
+    "tracker": "OfflineEmissionsTracker (no network), tracking_mode='machine'",
+    "measure_power_secs": 1,
+    "cpu_power_method": "constant mode: CodeCarbon cannot read CPU power on this AMD CPU under Windows and the CPU is not in its TDP database; CPU power = 50% of TDP",
+    "what_is_measured": {
+        "measured": "wall-clock duration of each run",
+        "assumed": "CPU power (constant 50% of the TDP setting, NOT measured), RAM power (CodeCarbon rule of thumb)",
+        "estimated": "energy = assumed power x measured duration; CO2-eq = estimated energy x grid carbon intensity",
+        "tdp_note": "TDP is AMD's thermal design power rating, not a measurement of actual power draw"
+    },
+    "primary_assumption": "default_cpu_power = 15 W (AMD published default TDP)",
+    "reference_assumption": "CodeCarbon fallback: generic 85 W TDP",
+    "country_iso_code": "POL",
+    "region_note": "Primary region Poland: the experiments were run in Warsaw. India is a secondary comparison only (the laptop's Windows region setting), computed as the same estimated energy x CodeCarbon's India carbon intensity.",
+    "carbon_intensity_source": "CodeCarbon global_energy_mix.json (Our World in Data, 2022)",
+    "carbon_intensity_g_per_kwh": {
+        "POL": 633.228,
+        "IND": 633.398
+    },
+    "hardware": {
+        "cpu_model": "AMD Ryzen 5 7520U with Radeon Graphics",
+        "physical_cores": 4,
+        "logical_threads": 8,
+        "ram_total_gb": 15.28,
+        "os": "Windows-10-10.0.26200-SP0",
+        "torch": "2.3.1+cpu",
+        "cuda_available": false
+    },
+    "threads": 4,
+    "training": {
+        "workload": "OversizedCNN trained from scratch (Lab 7 recipe)",
+        "dataset": "Fashion-MNIST, 55,000-image training split (seed 42), ToTensor + Normalize",
+        "epochs": 5,
+        "batch_size": 128,
+        "optimizer": "Adam, lr 0.001",
+        "parameters": 1015114,
+        "history": [
+            {
+                "epoch": 1,
+                "train_loss": 0.5747021296674555,
+                "seconds": 70.7661156000031
+            },
+            {
+                "epoch": 2,
+                "train_loss": 0.3395001382220875,
+                "seconds": 78.45525450000059
+            },
+            {
+                "epoch": 3,
+                "train_loss": 0.2870521556095644,
+                "seconds": 76.41892569999982
+            },
+            {
+                "epoch": 4,
+                "train_loss": 0.2530022238503803,
+                "seconds": 60.59931660000075
+            },
+            {
+                "epoch": 5,
+                "train_loss": 0.22611685118675232,
+                "seconds": 59.37856650000322
+            }
+        ],
+        "test_accuracy_after_training": 0.9045,
+        "energy": {
+            "primary_tdp_15w": {
+                "duration_s": 345.6917359828949,
+                "cpu_power_w_assumed": 7.5,
+                "ram_power_w_assumed": 5.730329990386963,
+                "energy_kwh": 0.0012700529872166494,
+                "cpu_energy_kwh": 0.0007201628153522815,
+                "ram_energy_kwh": 0.0005498901718643683,
+                "emissions_kg_co2eq": 0.0008042331129892244,
+                "carbon_intensity_g_per_kwh_used": 633.228,
+                "country": "Poland",
+                "tracking_mode": "machine",
+                "cpu_model": "AMD Ryzen 5 7520U with Radeon Graphics",
+                "emissions_kg_co2eq_if_IND": 0.0008044490219970514
+            },
+            "reference_codecarbon_default": {
+                "duration_s": 345.68872117996216,
+                "cpu_power_w_assumed": 42.5,
+                "ram_power_w_assumed": 5.730329990386963,
+                "energy_kwh": 0.004630794648931652,
+                "cpu_energy_kwh": 0.004080927762720321,
+                "ram_energy_kwh": 0.0005498668862113366,
+                "emissions_kg_co2eq": 0.002932348833953692,
+                "carbon_intensity_g_per_kwh_used": 633.228,
+                "country": "Poland",
+                "tracking_mode": "machine",
+                "cpu_model": "AMD Ryzen 5 7520U with Radeon Graphics",
+                "emissions_kg_co2eq_if_IND": 0.0029331360690440108
+            },
+            "monitor": {
+                "duration_s": 349.15856647491455,
+                "effective_clock_mhz_mean": 3428.0944444444444,
+                "effective_clock_mhz_min": 2356.8,
+                "effective_clock_mhz_max": 4065.1,
+                "clock_samples": 342,
+                "clock_source": "typeperf \\Processor Information(_Total)\\% Processor Performance x 2800 MHz",
+                "background_cpu_seconds_total": 327.28125,
+                "background_share_of_machine_percent": 11.716784343293266,
+                "background_top_processes": [
+                    {
+                        "process": "claude.exe",
+                        "cpu_seconds": 60.45,
+                        "share_of_machine_percent": 2.16
+                    },
+                    {
+                        "process": "ChatGPT Classic.exe",
+                        "cpu_seconds": 59.19,
+                        "share_of_machine_percent": 2.12
+                    },
+                    {
+                        "process": "msedgewebview2.exe",
+                        "cpu_seconds": 57.88,
+                        "share_of_machine_percent": 2.07
+                    },
+                    {
+                        "process": "svchost.exe",
+                        "cpu_seconds": 36.03,
+                        "share_of_machine_percent": 1.29
+                    },
+                    {
+                        "process": "Code.exe",
+                        "cpu_seconds": 25.3,
+                        "share_of_machine_percent": 0.91
+                    },
+                    {
+                        "process": "MsMpEng.exe",
+                        "cpu_seconds": 20.69,
+                        "share_of_machine_percent": 0.74
+                    },
+                    {
+                        "process": "System",
+                        "cpu_seconds": 16.92,
+                        "share_of_machine_percent": 0.61
+                    },
+                    {
+                        "process": "dwm.exe",
+                        "cpu_seconds": 12.91,
+                        "share_of_machine_percent": 0.46
+                    }
+                ],
+                "raw_clock_file": "lab09/results/monitor/task6_training.csv"
+            }
+        },
+        "preflight": {
+            "experiment": "task6_training",
+            "timestamp": "2026-12-03 03:02:57",
+            "on_ac_power": true,
+            "battery_percent": 100,
+            "power_plan": "Balanced",
+            "background_cpu_percent_2s": 6.1,
+            "top_background_processes": [
+                "claude.exe (13% of one logical CPU = 1.6% of machine)",
+                "System (10% of one logical CPU = 1.2% of machine)",
+                "claude.exe (9% of one logical CPU = 1.1% of machine)",
+                "msedgewebview2.exe (5% of one logical CPU = 0.6% of machine)",
+                "claude.exe (4% of one logical CPU = 0.5% of machine)"
+            ],
+            "available_ram_gb": 4.67,
+            "conditions_ok": true
+        }
+    },
+    "inference": {
+        "workload": "existing trained checkpoint classifies the 10,000-image test set once",
+        "checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+        "images": 10000,
+        "batch_size": 128,
+        "test_accuracy": 0.906,
+        "energy": {
+            "primary_tdp_15w": {
+                "duration_s": 3.0835838317871094,
+                "cpu_power_w_assumed": 7.5,
+                "ram_power_w_assumed": 5.730329990386963,
+                "energy_kwh": 1.1328935985324049e-05,
+                "cpu_energy_kwh": 6.424132982889811e-06,
+                "ram_energy_kwh": 4.90480300243424e-06,
+                "emissions_kg_co2eq": 7.173799476114777e-06,
+                "carbon_intensity_g_per_kwh_used": 633.2280000000001,
+                "country": "Poland",
+                "tracking_mode": "machine",
+                "cpu_model": "AMD Ryzen 5 7520U with Radeon Graphics",
+                "emissions_kg_co2eq_if_IND": 7.175725395232282e-06
+            },
+            "reference_codecarbon_default": {
+                "duration_s": 3.0803709030151367,
+                "cpu_power_w_assumed": 42.5,
+                "ram_power_w_assumed": 5.730329990386963,
+                "energy_kwh": 4.1265230236204944e-05,
+                "cpu_energy_kwh": 3.636548982726203e-05,
+                "ram_energy_kwh": 4.899740408942914e-06,
+                "emissions_kg_co2eq": 2.6130299212011584e-05,
+                "carbon_intensity_g_per_kwh_used": 633.228,
+                "country": "Poland",
+                "tracking_mode": "machine",
+                "cpu_model": "AMD Ryzen 5 7520U with Radeon Graphics",
+                "emissions_kg_co2eq_if_IND": 2.6137314301151742e-05
+            },
+            "monitor": {
+                "duration_s": 6.092287540435791,
+                "effective_clock_mhz_mean": 3949.075,
+                "effective_clock_mhz_min": 3793.7,
+                "effective_clock_mhz_max": 4051.1,
+                "clock_samples": 4,
+                "clock_source": "typeperf \\Processor Information(_Total)\\% Processor Performance x 2800 MHz",
+                "background_cpu_seconds_total": 5.953125,
+                "background_share_of_machine_percent": 12.214469853252698,
+                "background_top_processes": [
+                    {
+                        "process": "Code.exe",
+                        "cpu_seconds": 2.86,
+                        "share_of_machine_percent": 5.87
+                    },
+                    {
+                        "process": "claude.exe",
+                        "cpu_seconds": 1.67,
+                        "share_of_machine_percent": 3.43
+                    },
+                    {
+                        "process": "msedgewebview2.exe",
+                        "cpu_seconds": 0.59,
+                        "share_of_machine_percent": 1.22
+                    },
+                    {
+                        "process": "System",
+                        "cpu_seconds": 0.41,
+                        "share_of_machine_percent": 0.83
+                    },
+                    {
+                        "process": "svchost.exe",
+                        "cpu_seconds": 0.17,
+                        "share_of_machine_percent": 0.35
+                    },
+                    {
+                        "process": "dwm.exe",
+                        "cpu_seconds": 0.06,
+                        "share_of_machine_percent": 0.13
+                    },
+                    {
+                        "process": "chrome.exe",
+                        "cpu_seconds": 0.05,
+                        "share_of_machine_percent": 0.1
+                    },
+                    {
+                        "process": "mc-fw-host.exe",
+                        "cpu_seconds": 0.05,
+                        "share_of_machine_percent": 0.1
+                    }
+                ],
+                "raw_clock_file": "lab09/results/monitor/task6_inference.csv"
+            }
+        },
+        "energy_per_image_j": 0.004078416954716658,
+        "preflight": {
+            "experiment": "task6_inference",
+            "timestamp": "2026-12-03 03:02:41",
+            "on_ac_power": true,
+            "battery_percent": 100,
+            "power_plan": "Balanced",
+            "background_cpu_percent_2s": 10.6,
+            "top_background_processes": [
+                "System (10% of one logical CPU = 1.2% of machine)",
+                "msedgewebview2.exe (9% of one logical CPU = 1.1% of machine)",
+                "claude.exe (9% of one logical CPU = 1.1% of machine)",
+                "claude.exe (5% of one logical CPU = 0.6% of machine)",
+                "claude.exe (3% of one logical CPU = 0.4% of machine)"
+            ],
+            "available_ram_gb": 4.71,
+            "conditions_ok": true
+        }
+    },
+    "comparison": {
+        "training_over_inference_energy": 112.10699653188315,
+        "inference_runs_equal_to_one_training_run": 112.10699653188315,
+        "images_classified_for_training_energy": 1121069.9653188316
+    }
+}

@@ -1,0 +1,157 @@
+{
+    "task": "Task 6 - drift simulation",
+    "reference": "per-image mean/std of 5,000 random training images (monitoring/reference_stats.npz)",
+    "window_requests": 500,
+    "alert_rule": "KS p < 0.01 or PSI > 0.2 on either feature",
+    "simulated_shift": "+40 grey levels (of 255) on days 3-5, clipped to 0-255",
+    "daily": [
+        {
+            "date": "2026-12-01",
+            "day": 1,
+            "shift_grey_levels": 0,
+            "drift_alert": false,
+            "accuracy": 0.922,
+            "ks_p_mean": 0.2841345257103879,
+            "ks_p_std": 0.9409360868463469,
+            "psi_mean": 0.019656984695287153,
+            "psi_std": 0.012619536620247148,
+            "reasons": []
+        },
+        {
+            "date": "2026-12-02",
+            "day": 2,
+            "shift_grey_levels": 0,
+            "drift_alert": false,
+            "accuracy": 0.89,
+            "ks_p_mean": 0.7162492014445949,
+            "ks_p_std": 0.20031575931414333,
+            "psi_mean": 0.014015397879305717,
+            "psi_std": 0.020231569216808437,
+            "reasons": []
+        },
+        {
+            "date": "2026-12-03",
+            "day": 3,
+            "shift_grey_levels": 40,
+            "drift_alert": true,
+            "accuracy": 0.872,
+            "ks_p_mean": 4.9232814684889185e-87,
+            "ks_p_std": 3.521322599666766e-08,
+            "psi_mean": 2.73147174250178,
+            "psi_std": 0.729764057219983,
+            "reasons": [
+                "KS p-value 4.92e-87 < 0.01 for input mean",
+                "PSI 2.731 > 0.2 for input mean",
+                "KS p-value 3.52e-08 < 0.01 for input std",
+                "PSI 0.730 > 0.2 for input std"
+            ]
+        },
+        {
+            "date": "2026-12-04",
+            "day": 4,
+            "shift_grey_levels": 40,
+            "drift_alert": true,
+            "accuracy": 0.832,
+            "ks_p_mean": 2.258010593025814e-85,
+            "ks_p_std": 6.478982935613265e-08,
+            "psi_mean": 2.387906772771299,
+            "psi_std": 0.7109148750074743,
+            "reasons": [
+                "KS p-value 2.26e-85 < 0.01 for input mean",
+                "PSI 2.388 > 0.2 for input mean",
+                "KS p-value 6.48e-08 < 0.01 for input std",
+                "PSI 0.711 > 0.2 for input std"
+            ]
+        },
+        {
+            "date": "2026-12-05",
+            "day": 5,
+            "shift_grey_levels": 40,
+            "drift_alert": true,
+            "accuracy": 0.872,
+            "ks_p_mean": 4.9232814684889185e-87,
+            "ks_p_std": 3.521322599666766e-08,
+            "psi_mean": 2.73147174250178,
+            "psi_std": 0.729764057219983,
+            "reasons": [
+                "KS p-value 4.92e-87 < 0.01 for input mean",
+                "PSI 2.731 > 0.2 for input mean",
+                "KS p-value 3.52e-08 < 0.01 for input std",
+                "PSI 0.730 > 0.2 for input std"
+            ]
+        }
+    ],
+    "retraining_decision": {
+        "retrain": true,
+        "triggered_on": "2026-12-04",
+        "reason": "accuracy 0.8320 is 7.40 pp below the reference 0.9060 (limit 5 pp)"
+    },
+    "retraining_decision_drift_rule_only": {
+        "retrain": true,
+        "triggered_on": "2026-12-05",
+        "reason": "drift alert on 3 consecutive days"
+    },
+    "shift_sweep_first_500_fixture_images": [
+        {
+            "shift_grey_levels": 0,
+            "alert": false,
+            "ks_p_mean": 0.2841345257103879,
+            "psi_mean": 0.019656984695287153,
+            "ks_p_std": 0.9409360868463469,
+            "psi_std": 0.012619536620247148
+        },
+        {
+            "shift_grey_levels": 5,
+            "alert": true,
+            "ks_p_mean": 7.335535757983992e-05,
+            "psi_mean": 0.08330029393880375,
+            "ks_p_std": 0.9606458379194888,
+            "psi_std": 0.014066881118011328
+        },
+        {
+            "shift_grey_levels": 10,
+            "alert": true,
+            "ks_p_mean": 1.3583423994810908e-10,
+            "psi_mean": 0.181737152280205,
+            "ks_p_std": 0.8364586776502071,
+            "psi_std": 0.015408792477462772
+        },
+        {
+            "shift_grey_levels": 20,
+            "alert": true,
+            "ks_p_mean": 2.298574323094251e-30,
+            "psi_mean": 0.7264266565044933,
+            "ks_p_std": 0.37870904251609766,
+            "psi_std": 0.03287105368189244
+        },
+        {
+            "shift_grey_levels": 30,
+            "alert": true,
+            "ks_p_mean": 5.6781729480979454e-58,
+            "psi_mean": 1.5726329661686118,
+            "ks_p_std": 0.011827531521521639,
+            "psi_std": 0.0860899148646606
+        },
+        {
+            "shift_grey_levels": 40,
+            "alert": true,
+            "ks_p_mean": 4.9232814684889185e-87,
+            "psi_mean": 2.73147174250178,
+            "ks_p_std": 3.521322599666766e-08,
+            "psi_std": 0.729764057219983
+        },
+        {
+            "shift_grey_levels": 60,
+            "alert": true,
+            "ks_p_mean": 2.240277865365042e-165,
+            "psi_mean": 4.5379729473643815,
+            "ks_p_std": 3.2055901882457943e-41,
+            "psi_std": 2.245009472917648
+        }
+    ],
+    "logs": {
+        "requests": "lab10/logs/requests.jsonl",
+        "alerts": "lab10/logs/alerts.jsonl"
+    },
+    "requests_logged": 2500
+}

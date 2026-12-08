@@ -1,0 +1,146 @@
+{
+    "task": "Task 4 - Locust load test of POST /predict",
+    "procedure": {
+        "server": "uvicorn, 1 worker, sync FastAPI endpoint (thread pool)",
+        "server_torch_threads": "PyTorch default (4)",
+        "client": "Locust (headless, same laptop), users = concurrent requests, no think time",
+        "duration_per_level_s": 60,
+        "spawn": "all users within ~1 s, stats reset after spawn",
+        "payloads": "200 real test images, normalized, pre-serialized JSON (~15 KB each)",
+        "warmup_requests": 50,
+        "pause_between_levels_s": 10,
+        "latency_definition": "client-observed time from sending the request to receiving the full response",
+        "locust_rounding": "Locust stores response times in rounded buckets (exact < 100 ms, 10 ms steps up to 1 s, 100 ms steps above)"
+    },
+    "levels": [
+        {
+            "users": 1,
+            "duration_s": 60,
+            "requests": 6075,
+            "failures": 0,
+            "failure_percent": 0.0,
+            "p50_ms": 8.0,
+            "p95_ms": 11.0,
+            "p99_ms": 19.0,
+            "avg_ms": 8.39139540706581,
+            "max_ms": 120.22580002667382,
+            "throughput_rps": 116.41988654629245,
+            "server_handler_ms": {
+                "count": 6076,
+                "p50_ms": 2.326,
+                "p95_ms": 3.6885,
+                "p99_ms": 8.443999999999999,
+                "mean_ms": 2.724562541145491
+            },
+            "server_inference_ms": {
+                "count": 6076,
+                "p50_ms": 1.87,
+                "p95_ms": 3.1115,
+                "p99_ms": 7.82225,
+                "mean_ms": 2.2558665240289666
+            },
+            "cpu_total_percent_mean": 86.43448275862069,
+            "cpu_total_percent_max": 100.0,
+            "server_cpu_percent_of_one_cpu_mean": 490.7310344827587,
+            "locust_cpu_percent_of_one_cpu_mean": 32.83275862068966,
+            "locust_cpu_warning": false
+        },
+        {
+            "users": 10,
+            "duration_s": 60,
+            "requests": 8673,
+            "failures": 0,
+            "failure_percent": 0.0,
+            "p50_ms": 57.0,
+            "p95_ms": 73.0,
+            "p99_ms": 120.0,
+            "avg_ms": 59.83748881593396,
+            "max_ms": 372.7982999989763,
+            "throughput_rps": 166.21313711727626,
+            "server_handler_ms": {
+                "count": 8817,
+                "p50_ms": 18.881,
+                "p95_ms": 34.384399999999644,
+                "p99_ms": 84.67544000000002,
+                "mean_ms": 21.67208154701146
+            },
+            "server_inference_ms": {
+                "count": 8817,
+                "p50_ms": 18.021,
+                "p95_ms": 33.311,
+                "p99_ms": 83.43792,
+                "mean_ms": 20.771296812974935
+            },
+            "cpu_total_percent_mean": 90.27931034482758,
+            "cpu_total_percent_max": 100.0,
+            "server_cpu_percent_of_one_cpu_mean": 431.7775862068966,
+            "locust_cpu_percent_of_one_cpu_mean": 54.27068965517242,
+            "locust_cpu_warning": false
+        },
+        {
+            "users": 50,
+            "duration_s": 60,
+            "requests": 8385,
+            "failures": 0,
+            "failure_percent": 0.0,
+            "p50_ms": 310.0,
+            "p95_ms": 350.0,
+            "p99_ms": 420.0,
+            "avg_ms": 315.6290094220992,
+            "max_ms": 709.9907000083476,
+            "throughput_rps": 157.47307531622852,
+            "server_handler_ms": {
+                "count": 8457,
+                "p50_ms": 22.519,
+                "p95_ms": 34.364799999999995,
+                "p99_ms": 67.17364,
+                "mean_ms": 24.080788104528796
+            },
+            "server_inference_ms": {
+                "count": 8457,
+                "p50_ms": 21.623,
+                "p95_ms": 33.230199999999996,
+                "p99_ms": 65.53720000000007,
+                "mean_ms": 23.150785266643016
+            },
+            "cpu_total_percent_mean": 89.85,
+            "cpu_total_percent_max": 100.0,
+            "server_cpu_percent_of_one_cpu_mean": 457.05862068965513,
+            "locust_cpu_percent_of_one_cpu_mean": 56.389655172413796,
+            "locust_cpu_warning": false
+        },
+        {
+            "users": 100,
+            "duration_s": 60,
+            "requests": 7879,
+            "failures": 0,
+            "failure_percent": 0.0,
+            "p50_ms": 650.0,
+            "p95_ms": 770.0,
+            "p99_ms": 830.0,
+            "avg_ms": 656.8100528115162,
+            "max_ms": 2109.843100013677,
+            "throughput_rps": 150.56572867172733,
+            "server_handler_ms": {
+                "count": 8095,
+                "p50_ms": 22.332,
+                "p95_ms": 41.34689999999996,
+                "p99_ms": 144.6289199999996,
+                "mean_ms": 26.225730327362566
+            },
+            "server_inference_ms": {
+                "count": 8095,
+                "p50_ms": 21.375,
+                "p95_ms": 40.08649999999988,
+                "p99_ms": 136.33383999999992,
+                "mean_ms": 25.16297961704756
+            },
+            "cpu_total_percent_mean": 90.61551724137932,
+            "cpu_total_percent_max": 100.0,
+            "server_cpu_percent_of_one_cpu_mean": 437.11034482758623,
+            "locust_cpu_percent_of_one_cpu_mean": 54.55344827586207,
+            "locust_cpu_warning": false
+        }
+    ],
+    "server_log_records_summarised": 31495
+}

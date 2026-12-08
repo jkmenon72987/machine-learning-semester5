@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.8, pytest-8.2.2, pluggy-1.6.0 -- C:\Users\jk\Documents\Semester 5\Machine Learning\.venv\Scripts\python.exe
+rootdir: C:\Users\jk\Documents\Semester 5\Machine Learning\lab10
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1
+collecting ... collected 87 items / 84 deselected / 3 selected
+
+tests/test_regression.py::test_lab8_accuracy_matches_lab8_results PASSED [ 33%]
+tests/test_regression.py::test_fixture_is_fixed_and_complete PASSED      [ 66%]
+tests/test_regression.py::test_regression_accuracy_on_fixed_1000_images PASSED [100%]
+
+- generated xml file: C:\Users\jk\Documents\Semester 5\Machine Learning\lab10\results\ci_local\run3_regression_only.xml -
+====================== 3 passed, 84 deselected in 12.38s ======================

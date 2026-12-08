@@ -1,0 +1,14 @@
+# Lab 10 - minimal dependencies to run the service and its tests (CI and Docker).
+# Versions match the project's .venv (root requirements.txt). The CPU-only
+# PyTorch wheel is taken from the official PyTorch index (no CUDA download).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1+cpu
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.2
+PyYAML==6.0.3
+fastapi==0.111.0
+pydantic==2.13.5
+httpx==0.27.0
+uvicorn==0.30.1
+pytest==8.2.2

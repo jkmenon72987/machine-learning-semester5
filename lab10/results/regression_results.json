@@ -1,0 +1,38 @@
+{
+    "test": "regression on fixed 1,000 Fashion-MNIST test images (seed 42) through POST /predict",
+    "measured_at": "2026-12-08T17:25:58+00:00",
+    "lab8_model_accuracy": 0.906,
+    "margin": 0.02,
+    "required_threshold": 0.886,
+    "threshold_used": 0.886,
+    "threshold_overridden": false,
+    "num_images": 1000,
+    "correct": 906,
+    "incorrect": 94,
+    "accuracy": 0.906,
+    "passed": true,
+    "per_class_accuracy": {
+        "0": 0.8,
+        "1": 0.9583333333333334,
+        "2": 0.8514851485148515,
+        "3": 0.8901098901098901,
+        "4": 0.826530612244898,
+        "5": 0.9719626168224299,
+        "6": 0.8301886792452831,
+        "7": 0.9893617021276596,
+        "8": 0.9894736842105263,
+        "9": 0.9626168224299065
+    },
+    "fixture_indices_first10": [
+        7542,
+        8214,
+        3698,
+        2841,
+        8086,
+        2550,
+        2282,
+        7599,
+        1462,
+        2026
+    ]
+}

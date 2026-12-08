@@ -1,0 +1,122 @@
+{
+    "task": "Task 5 - local verification of the GitHub Actions workflow",
+    "verified_at": "2026-12-08T22:56:23",
+    "local_environment": {
+        "os": "Windows-10-10.0.26200-SP0",
+        "python": "3.11.8"
+    },
+    "static_checks": {
+        "workflow_file": "lab10/.github/workflows/tests.yml",
+        "yaml_valid": true,
+        "workflow_name": "Lab 10 tests",
+        "triggers": [
+            "push",
+            "workflow_dispatch"
+        ],
+        "push_unfiltered": true,
+        "manual_input": {
+            "name": "simulate_failure",
+            "type": "boolean",
+            "default": false
+        },
+        "runner": "ubuntu-latest",
+        "python_version": "3.11",
+        "install_command": [
+            "python -m pip install --upgrade pip",
+            "pip install -r requirements-ci.txt"
+        ],
+        "test_command": "python -m pytest -v --junitxml=test-results.xml",
+        "working_directory": "lab10",
+        "step_order": [
+            "Check out repository",
+            "Set up Python 3.11",
+            "Install dependencies",
+            "Show environment",
+            "Run pytest (unit, API, model, monitoring, 1,000-image regression)",
+            "Write job summary",
+            "Upload test report",
+            "CI failure demonstration (manual runs with simulate_failure = true only)"
+        ],
+        "failure_step_after_tests": true,
+        "failure_step_condition": "${{ github.event_name == 'workflow_dispatch' && inputs.simulate_failure }}",
+        "failure_step_runs_for": {
+            "push": false,
+            "manual, simulate_failure=false": false,
+            "manual, simulate_failure=true": true
+        },
+        "push_can_fail_intentionally": false
+    },
+    "runs": [
+        {
+            "run": "run1_normal",
+            "simulates": "push or manual run with simulate_failure=false",
+            "steps": [
+                "pytest"
+            ],
+            "exit_code": 0,
+            "job_status": "success",
+            "expected": "success",
+            "pytest": "87 passed in 18.19s",
+            "counts": {
+                "tests": 87,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0
+            },
+            "as_expected": true
+        },
+        {
+            "run": "run2_simulate_failure",
+            "simulates": "manual run with simulate_failure=true",
+            "steps": [
+                "pytest",
+                "CI failure demonstration"
+            ],
+            "pytest_exit_code": 0,
+            "pytest": "87 passed in 16.16s",
+            "counts": {
+                "tests": 87,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0
+            },
+            "demo_step_exit_code": 1,
+            "demo_step_message": "::error title=Lab 10 CI failure demonstration::INTENTIONAL FAILURE: this step was deliberately triggered for the Lab 10 CI demonstration (workflow_dispatch input simulate_failure = true). The pytest suite itself ran normally in the previous step. Re-run the workflow with simulate_failure = false to get a normal, passing run.",
+            "job_status": "failure",
+            "expected": "failure (tests pass, demo step fails)",
+            "as_expected": true
+        },
+        {
+            "run": "run3_regression_only",
+            "simulates": "python -m pytest -m regression",
+            "exit_code": 0,
+            "job_status": "success",
+            "expected": "success",
+            "pytest": "3 passed, 84 deselected in 12.38s",
+            "counts": {
+                "tests": 3,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0
+            },
+            "as_expected": true
+        },
+        {
+            "run": "run4_clean_copy",
+            "simulates": "fresh checkout containing only lab10/",
+            "exit_code": 0,
+            "job_status": "success",
+            "expected": "success",
+            "pytest": "86 passed, 1 skipped in 15.11s",
+            "counts": {
+                "tests": 87,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 1
+            },
+            "as_expected": true
+        }
+    ],
+    "all_as_expected": true,
+    "remote_github_runs": "not executed - requires pushing the repository (left to the student)"
+}

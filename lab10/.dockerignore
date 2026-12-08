@@ -1,0 +1,9 @@
+logs/
+results/
+plots/
+tests/
+loadtest/
+scripts/
+**/__pycache__/
+*.pyc
+.github/

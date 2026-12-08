@@ -1,0 +1,51 @@
+# Lab 10: Deployment and MLOps - configuration.
+# All paths are relative to the lab10/ folder.
+
+seed: 42
+
+model:
+  name: "fashion-mnist-oversized-cnn"
+  version: "1.0.0"
+  architecture: "OversizedCNN"
+  artifact: "model/fashion_mnist_cnn_fp32.pth"
+  card: "model/model_card.json"
+
+preprocessing:
+  # Identical to Labs 7-9: ToTensor() (pixel / 255) then Normalize(mean, std)
+  mean: 0.2860
+  std: 0.3530
+  height: 28
+  width: 28
+  range_tolerance: 1.0e-4      # allowed rounding outside the exact normalized range
+
+regression:
+  fixture: "tests/fixtures/regression_1000.npz"   # not "data/": the root .gitignore ignores every data/ folder
+  num_images: 1000
+  lab8_accuracy: 0.906          # lab08/results/final_comparison.csv, variant "Baseline"
+  margin: 0.02                  # threshold = lab8_accuracy - margin (lab manual)
+
+logging:
+  requests_file: "logs/requests.jsonl"
+
+monitoring:
+  reference_file: "monitoring/reference_stats.npz"
+  reference_images: 5000        # random training images (seed 42) for the reference distribution
+  window_size: 500              # most recent requests compared with the reference
+  ks_p_threshold: 0.01          # alert if KS p-value < 0.01
+  psi_threshold: 0.2            # alert if PSI > 0.2
+  psi_bins: 10
+  alerts_file: "logs/alerts.jsonl"
+
+retraining_policy:
+  consecutive_drift_days: 3     # drift alert on 3 consecutive days
+  max_accuracy_drop: 0.05       # or accuracy more than 5 percentage points below the reference
+
+load_test:
+  host: "127.0.0.1"
+  port: 8010
+  users: [1, 10, 50, 100]
+  run_time_s: 60                # identical duration for every concurrency level
+  # all users start within ~1 s (spawn rate = users); statistics are reset once
+  # every user is running, so the 60 s window measures steady-state load only.
+  warmup_requests: 50           # sent to the server before the first level
+  pause_between_levels_s: 10

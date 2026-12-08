@@ -1,0 +1,48 @@
+{
+    "task": "Task 4 - offline latency (same protocol as Lab 9)",
+    "protocol": "single image, 4 PyTorch threads, 10 warm-up + 100 timed calls, perf_counter_ns",
+    "request_body_bytes": 16265,
+    "stages": {
+        "A_model_forward": {
+            "p50_ms": 1.4526,
+            "p95_ms": 1.98936,
+            "p99_ms": 2.123741,
+            "mean_ms": 1.48754,
+            "warmup": 10,
+            "repetitions": 100
+        },
+        "B_validate_tensor_forward_softmax": {
+            "p50_ms": 1.9159,
+            "p95_ms": 2.4874050000000003,
+            "p99_ms": 2.680916,
+            "mean_ms": 1.9621899999999999,
+            "warmup": 10,
+            "repetitions": 100
+        },
+        "C_json_parse_and_pydantic_validation": {
+            "p50_ms": 0.5736,
+            "p95_ms": 0.7345400000000001,
+            "p99_ms": 0.9593610000000001,
+            "mean_ms": 0.592537,
+            "warmup": 10,
+            "repetitions": 100
+        },
+        "D_response_serialization": {
+            "p50_ms": 0.004,
+            "p95_ms": 0.0059,
+            "p99_ms": 0.006702000000000001,
+            "mean_ms": 0.004607000000000001,
+            "warmup": 10,
+            "repetitions": 100
+        }
+    },
+    "lab9_offline_model_latency": {
+        "source": "lab09/results/latency_summary.json (Task 2, controlled repeat)",
+        "p50_ms": 1.0766499999999999,
+        "p95_ms": 1.5130549999999998,
+        "p99_ms": 1.6228920000000002,
+        "mean_ms": 1.1373,
+        "throughput_images_per_s": 879.2754770069465,
+        "effective_clock_mhz_during_measurement": 3980.5
+    }
+}

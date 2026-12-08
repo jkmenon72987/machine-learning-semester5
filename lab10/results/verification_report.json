@@ -1,0 +1,242 @@
+[
+    {
+        "check": "T1 model artifact present",
+        "passed": true,
+        "detail": "3.88 MB"
+    },
+    {
+        "check": "T1 artifact SHA-256 = model card = source checkpoint",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 input schema 28x28 float32 normalized",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 output schema 10 class probabilities",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T1 all candidates reproduce Lab 8 accuracy",
+        "passed": true,
+        "detail": "7 candidates"
+    },
+    {
+        "check": "T1 reproduced accuracy of deployed model = Lab 8",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 full test suite passes",
+        "passed": true,
+        "detail": "87 passed in 18.19s"
+    },
+    {
+        "check": "T3 regression test runs on its own (-m regression)",
+        "passed": true,
+        "detail": "3 passed, 84 deselected in 12.38s"
+    },
+    {
+        "check": "T3 tests pass from a clean copy of lab10 only",
+        "passed": true,
+        "detail": "86 passed, 1 skipped in 15.11s"
+    },
+    {
+        "check": "T3 no permanently failing test",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 regression threshold = Lab 8 accuracy - 0.02",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 regression counts consistent",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T3 regression passes",
+        "passed": true,
+        "detail": "906/1000 = 0.9060"
+    },
+    {
+        "check": "T3 preprocessing, API, model, regression, monitoring tests all ran",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 concurrency levels 1, 10, 50, 100",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 summary p50/p95/p99/requests match raw Locust CSVs",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 all levels have requests and recorded failures",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T4 offline comparison includes Lab 9 numbers",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 workflow YAML valid, triggers push + workflow_dispatch",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 manual boolean input simulate_failure (default false)",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 Python 3.11, dependency install, pytest step",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 failure step only for manual simulate_failure=true, after the tests",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 local runs: normal path passes, simulate_failure path fails as designed",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T5 local CI verification report written",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 every request logged with required fields",
+        "passed": true,
+        "detail": "2500 records"
+    },
+    {
+        "check": "T6 drift alert demonstrated in logs",
+        "passed": true,
+        "detail": "['OK', 'OK', 'ALERT', 'ALERT', 'ALERT']"
+    },
+    {
+        "check": "T6 alert rule thresholds as specified",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 retraining policy triggered (accuracy drop > 5 pp on day 4)",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 drift rule alone triggers after 3 consecutive alert days (day 5)",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "T6 retraining policy and two technical-debt sources documented",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists README.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists report.md",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists Dockerfile",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "exists requirements-ci.txt",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "plot opens load_test_latency.png",
+        "passed": true,
+        "detail": "(720, 1200, 4)"
+    },
+    {
+        "check": "plot opens load_test_throughput.png",
+        "passed": true,
+        "detail": "(690, 1200, 4)"
+    },
+    {
+        "check": "plot opens latency_breakdown.png",
+        "passed": true,
+        "detail": "(660, 1350, 4)"
+    },
+    {
+        "check": "plot opens drift_monitoring.png",
+        "passed": true,
+        "detail": "(660, 1800, 4)"
+    },
+    {
+        "check": "report covers task 1",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 2",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 3",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 4",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 5",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 6",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers task 7",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers limitations",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "report covers conclusion",
+        "passed": true,
+        "detail": ""
+    },
+    {
+        "check": "no files larger than 5 MB in lab10",
+        "passed": true,
+        "detail": "[]"
+    }
+]

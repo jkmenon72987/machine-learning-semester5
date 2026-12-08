@@ -1,0 +1,57 @@
+{
+    "name": "fashion-mnist-oversized-cnn",
+    "version": "1.0.0",
+    "architecture": "OversizedCNN (3x Conv2d+ReLU+MaxPool, AdaptiveAvgPool 4x4, Linear 2048-448-10)",
+    "parameters": 1015114,
+    "framework": "PyTorch 2.3.1+cpu, FP32, CPU",
+    "artifact": "model/fashion_mnist_cnn_fp32.pth",
+    "artifact_sha256": "18c9f0ed36e854ca8db17d0c30e1e0220a7ea7f4130d6da02bf86672ce948e90",
+    "provenance": {
+        "source_checkpoint": "lab07/checkpoints/teacher_baseline.pth",
+        "source_sha256": "18c9f0ed36e854ca8db17d0c30e1e0220a7ea7f4130d6da02bf86672ce948e90",
+        "trained_in": "Lab 7 (lab07/src/train_baseline.py): 5 epochs, batch 128, Adam lr 1e-3, seed 42, 55k/5k split",
+        "lab8_variant": "Baseline (lab08/results/final_comparison.csv)",
+        "lab9": "same model benchmarked offline in Lab 9"
+    },
+    "metrics": {
+        "lab8_recorded_test_accuracy": 0.906,
+        "reproduced_test_accuracy_10000": 0.906,
+        "regression_fixture_accuracy_1000_original_model": 0.906,
+        "regression_threshold": 0.886
+    },
+    "input_schema": {
+        "format": "JSON object {\"image\": [[28 floats] x 28 rows]}",
+        "shape": [
+            28,
+            28
+        ],
+        "channels": 1,
+        "dtype": "float32",
+        "normalization": "(pixel / 255 - 0.286) / 0.353  (ToTensor + Normalize, as in Labs 7-9)",
+        "valid_range": [
+            -0.8101983002832861,
+            2.0226628895184136
+        ],
+        "finite_values_only": true
+    },
+    "output_schema": {
+        "probabilities": "10 floats in [0, 1] summing to 1 (softmax), index = class id",
+        "predicted_class": "int 0-9 (argmax)",
+        "predicted_label": "class name",
+        "confidence": "probability of the predicted class",
+        "class_names": [
+            "T-shirt/top",
+            "Trouser",
+            "Pullover",
+            "Dress",
+            "Coat",
+            "Sandal",
+            "Shirt",
+            "Sneaker",
+            "Bag",
+            "Ankle boot"
+        ]
+    },
+    "intended_use": "Teaching prototype: 28x28 grayscale clothing images similar to Fashion-MNIST.",
+    "limitations": "Not validated on real photographs; inputs outside the Fashion-MNIST distribution are flagged by drift monitoring, not rejected."
+}
